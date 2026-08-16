@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koncept — One list. Every room. One quote.</title>
+<meta name="description" content="Build your material list room by room and get a single quote for everything we can source. Interior and construction materials for homes in the Northeast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   KONCEPT — pre-launch page, first draft
+   Structure adapted from the fixxly.in teardown.
+   Palette and type are original: warm neutrals + deep green +
+   terracotta, deliberately NOT Fixxly's cool navy/orange.
+   ============================================================ */
+:root{
+  /* --- anchors --- */
+  --ink:#17211E;          /* deep green-black: text, dark surfaces */
+  --forest:#1F3D33;       /* secondary dark surface */
+  --clay:#C0562F;         /* THE action colour. Nothing else is this colour. */
+  --clay-deep:#A6461F;
+
+  /* --- warm neutrals --- */
+  --sand:#F5F1EA;         /* alternating section background */
+  --sand-line:#E4DDD1;    /* every border */
+  --cream:#FBF6EE;        /* softest surface */
+  --paper:#FFFFFF;
+  --ink-soft:#6B6459;     /* secondary copy */
+  --ink-faint:#A79E90;
+
+  /* --- accents --- */
+  --brass:#B08A4A;
+  --sage:rgba(120,150,130,.30);   /* decorative dots only */
+
+  /* --- depth: shadows are warm-tinted, never black --- */
+  --shadow-card:0 12px 34px rgba(45,35,22,.08);
+  --shadow-lift:0 20px 50px rgba(45,35,22,.14);
+
+  /* --- rhythm --- */
+  --maxw:1180px;
+  --pad:100px;
+  --gutter:64px;
+
+  --f-display:"Fraunces",Georgia,serif;
+  --f-ui:"Manrope",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media(max-width:760px){ :root{ --pad:56px; --gutter:18px; } }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--f-ui);
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.06;letter-spacing:-.015em}
+.eyebrow{
+  font-family:var(--f-ui);font-weight:700;font-size:11.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--clay);
+  margin-bottom:14px;
+}
+.lead{font-size:17.5px;color:var(--ink-soft);max-width:64ch}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:var(--f-ui);font-weight:700;font-size:15px;line-height:1;
+  border:none;cursor:pointer;border-radius:12px;padding:15px 26px;
+  background:var(--clay);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:filter .15s ease, transform .15s ease;
+}
+.btn:hover{filter:brightness(.93);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-ghost{
+  background:transparent;color:var(--ink);
+  border:1.5px solid var(--sand-line);
+}
+.btn-ghost:hover{border-color:var(--ink);filter:none}
+.btn.full{width:100%;padding-block:17px;font-size:16px}
+
+/* ============ 01 · NAV ============ */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--sand-line);
+}
+.nav .inner{display:flex;align-items:center;gap:20px;padding-block:14px}
+.brand{display:flex;align-items:baseline;gap:9px}
+.brand .mark{
+  font-family:var(--f-display);font-weight:700;font-size:25px;
+  letter-spacing:-.03em;color:var(--ink);
+}
+.brand .mark i{color:var(--clay);font-style:normal}
+.brand .tag{
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faint);
+  border:1px solid var(--sand-line);border-radius:5px;padding:3px 6px;
+}
+.nav .links{display:flex;gap:4px;margin-left:auto}
+.nav .links a{
+  font-size:14px;font-weight:600;color:var(--ink-soft);
+  padding:9px 13px;border-radius:9px;transition:.15s;
+}
+.nav .links a:hover{background:var(--sand);color:var(--ink)}
+.lang{
+  display:flex;gap:2px;background:var(--sand);border-radius:9px;padding:3px;
+}
+.lang button{
+  font-family:var(--f-ui);font-size:12px;font-weight:700;
+  border:none;background:none;cursor:pointer;color:var(--ink-faint);
+  padding:6px 11px;border-radius:7px;transition:.18s;
+}
+.lang button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(45,35,22,.10)}
+.nav .btn{padding:11px 18px;font-size:14px}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:9px;border-radius:9px}
+.burger:hover{background:var(--sand)}
+.burger span{
+  display:block;width:20px;height:2px;background:var(--ink);
+  border-radius:2px;margin:4px 0;transition:transform .2s ease, opacity .2s ease;
+}
+.nav.open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu{
+  display:none;border-top:1px solid var(--sand-line);
+  padding:10px var(--gutter) 18px;background:#fff;
+}
+.nav.open .menu{display:block}
+.menu a{
+  display:block;font-size:16px;font-weight:600;color:var(--ink);
+  padding:13px 0;border-bottom:1px solid var(--sand-line);
+}
+.menu a:last-of-type{border-bottom:none}
+.menu .lang{display:inline-flex;margin-top:12px}
+@media(max-width:960px){
+  .nav .links{display:none}
+  .nav > .wrap > .lang{display:none}
+  .nav .btn{margin-left:auto}
+  .burger{display:block}
+}
+@media(max-width:520px){
+  .brand .tag{display:none}
+  .nav .btn{padding:11px 15px;font-size:13.5px}
+}
+
+/* ============ 02 · HERO ============ */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff}
+/* PHOTO SLOT — replace this gradient block with a real project photo:
+   background-image:linear-gradient(...scrim...), url('hero.jpg');
+   Keep a separate, tighter crop for mobile. */
+.hero .bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(120% 95% at 78% 8%, rgba(192,86,47,.42) 0%, transparent 58%),
+    radial-gradient(95% 80% at 8% 92%, rgba(31,61,51,.95) 0%, transparent 62%),
+    linear-gradient(155deg,#1E2B26 0%,#17211E 48%,#221A15 100%);
+}
+.hero .bg::after{ /* subtle material texture */
+  content:"";position:absolute;inset:0;opacity:.30;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 62px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 62px);
+}
+.hero .inner{position:relative;padding-block:calc(var(--pad) + 18px) var(--pad)}
+.hero h1{
+  font-size:clamp(42px,7.4vw,78px);
+  max-width:14ch;letter-spacing:-.028em;
+}
+.hero h1 em{font-style:normal;color:#E9A583}
+.hero .badge{
+  display:inline-block;margin-top:22px;
+  font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);
+  padding:8px 14px;border-radius:9px;color:#EFE7DC;
+}
+.hero p.sub{margin-top:20px;max-width:52ch;font-size:18px;color:#D9D2C7}
+.chips{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
+.chip{
+  display:flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:11px;padding:11px 15px;font-size:14px;font-weight:600;color:#F0EAE1;
+}
+.chip svg{flex-shrink:0}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
+.hero .cta-note{font-size:13.5px;color:#AFA79B}
+
+/* ============ 03 · STATS ============ */
+.stats{background:var(--forest);color:#fff}
+.stats .row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-block:34px}
+@media(max-width:760px){.stats .row{grid-template-columns:1fr;gap:20px}}
+.stat{display:flex;align-items:center;gap:15px}
+.stat .ic{
+  width:44px;height:44px;flex-shrink:0;border-radius:12px;
+  background:rgba(255,255,255,.10);display:flex;align-items:center;justify-content:center;
+}
+.stat .v{font-family:var(--f-display);font-weight:600;font-size:23px;line-height:1.15}
+.stat .l{font-size:13.5px;color:#B9C6BE;line-height:1.35}
+
+/* ============ SECTION SHELL ============ */
+section[id]{scroll-margin-top:84px}
+section.blk{padding-block:var(--pad)}
+section.alt{background:var(--sand)}
+.head{max-width:66ch;margin-bottom:44px}
+.head h2{font-size:clamp(31px,4.6vw,46px);margin-bottom:14px}
+
+/* ============ 04 · CATEGORIES ============ */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.cats{grid-template-columns:1fr}}
+.cat{
+  background:#fff;border:1px solid var(--sand-line);border-radius:18px;
+  overflow:hidden;transition:.2s;
+}
+.cat:hover{box-shadow:var(--shadow-lift);transform:translateY(-3px)}
+/* PHOTO SLOT — replace .cat .pic background with a real product/room photo */
+.cat .pic{
+  height:152px;position:relative;
+  display:flex;align-items:flex-end;justify-content:flex-start;padding:16px;
+}
+.cat .pic span{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(255,255,255,.72);
+}
+.cat:nth-child(1) .pic{background:linear-gradient(140deg,#8A6A45,#5C4630)}
+.cat:nth-child(2) .pic{background:linear-gradient(140deg,#A9805A,#6E4F35)}
+.cat:nth-child(3) .pic{background:linear-gradient(140deg,#5E6F66,#33443C)}
+.cat:nth-child(4) .pic{background:linear-gradient(140deg,#7E8C93,#4C5A61)}
+.cat:nth-child(5) .pic{background:linear-gradient(140deg,#9A7365,#5F4038)}
+.cat:nth-child(6) .pic{background:linear-gradient(140deg,#6D7F8C,#3E4E59)}
+.cat .body{padding:18px 20px 22px}
+.cat h3{font-size:20px;margin-bottom:7px}
+.cat p{font-size:14.5px;color:var(--ink-soft);line-height:1.55}
+.note-line{
+  margin-top:26px;font-size:14.5px;color:var(--ink-soft);
+  display:flex;align-items:center;gap:9px;
+}
+.note-line b{color:var(--clay);font-size:17px}
+
+/* ============ 05 · HOW ============ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:16px}}
+.step{
+  background:#fff;border:1px solid var(--sand-line);border-radius:18px;
+  padding:26px 24px;position:relative;box-shadow:var(--shadow-card);
+}
+.step .n{
+  font-family:var(--f-display);font-weight:700;font-size:46px;line-height:1;
+  color:var(--sand-line);margin-bottom:14px;
+}
+.step .tag{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--clay);display:block;margin-bottom:7px;
+}
+.step h3{font-size:22px;margin-bottom:9px}
+.step p{font-size:15px;color:var(--ink-soft)}
+
+/* ============ 06 · ACCESS ============ */
+.access{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.access::before{
+  content:"••••• ••••• ••••• ••••• ••••• •••••";
+  position:absolute;left:-30px;top:60px;width:200px;
+  font-size:24px;line-height:1.6;letter-spacing:.32em;color:var(--sage);
+  pointer-events:none;
+}
+@media(max-width:900px){ .access::before{display:none} }
+.access .grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;
+  position:relative;
+}
+@media(max-width:900px){.access .grid{grid-template-columns:1fr;gap:34px}}
+.access h2{font-size:clamp(31px,4.6vw,46px);margin-bottom:14px}
+.access .lead{color:#D6CFC4}
+.perks{list-style:none;margin-top:28px}
+.perks li{
+  display:flex;gap:12px;align-items:flex-start;
+  margin-bottom:13px;font-size:15.5px;color:#E7E0D6;
+}
+.perks .tick{
+  width:20px;height:20px;flex-shrink:0;margin-top:2px;border-radius:6px;
+  background:var(--clay);color:#fff;font-size:11px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.formcard{
+  background:#fff;color:var(--ink);border-radius:22px;padding:30px;
+  box-shadow:0 24px 60px rgba(0,0,0,.30);
+}
+.formcard h3{font-size:24px;margin-bottom:5px}
+.formcard .fsub{font-size:14px;color:var(--ink-soft);margin-bottom:22px}
+.field{margin-bottom:15px}
+.field label{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px;
+}
+.field input,.field select{
+  width:100%;font-family:var(--f-ui);font-size:15.5px;color:var(--ink);
+  border:1.5px solid var(--sand-line);border-radius:11px;
+  padding:13px 14px;background:#fff;transition:.15s;
+}
+.field select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236B6459' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.field input:focus,.field select:focus{
+  outline:none;border-color:var(--clay);box-shadow:0 0 0 3px rgba(192,86,47,.13);
+}
+.field input::placeholder{color:var(--ink-faint)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media(max-width:480px){.frow{grid-template-columns:1fr;gap:0}}
+.formnote{
+  font-size:13px;color:var(--ink-soft);text-align:center;margin-top:13px;line-height:1.5;
+}
+.ok{
+  display:none;text-align:center;padding:32px 10px;
+}
+.ok .big{
+  width:56px;height:56px;border-radius:50%;background:var(--clay);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+  margin:0 auto 18px;
+}
+.ok h3{margin-bottom:9px}
+.ok p{font-size:15px;color:var(--ink-soft)}
+.formcard.done form{display:none}
+.formcard.done .ok{display:block}
+
+/* ============ 07 · WHO ============ */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.who{grid-template-columns:1fr}}
+.org{
+  background:#fff;border:1px solid var(--sand-line);border-radius:20px;
+  padding:28px 26px;box-shadow:var(--shadow-card);
+}
+.org .ic{
+  width:48px;height:48px;border-radius:14px;margin-bottom:18px;
+  display:flex;align-items:center;justify-content:center;
+}
+.org:nth-child(1) .ic{background:var(--ink)}
+.org:nth-child(2) .ic{background:var(--brass)}
+.org:nth-child(3) .ic{background:var(--forest)}
+.org h3{font-size:21px;margin-bottom:10px}
+.org p{font-size:15px;color:var(--ink-soft)}
+.disclosure{
+  background:var(--cream);border:1px solid var(--sand-line);border-radius:14px;
+  padding:17px 20px;font-size:14.5px;color:var(--ink-soft);margin-top:22px;
+}
+/* PHOTO STRIP — swap these blocks for real completed-project photos.
+   This is the single biggest advantage over the reference page. */
+.workstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+@media(max-width:700px){.workstrip{grid-template-columns:repeat(2,1fr)}}
+.workstrip div{
+  aspect-ratio:4/3;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(255,255,255,.55);text-align:center;padding:8px;
+}
+.workstrip div:nth-child(1){background:linear-gradient(140deg,#6E5B45,#3F3327)}
+.workstrip div:nth-child(2){background:linear-gradient(140deg,#5B6B62,#33403A)}
+.workstrip div:nth-child(3){background:linear-gradient(140deg,#87705C,#4C3E32)}
+.workstrip div:nth-child(4){background:linear-gradient(140deg,#67757E,#3C464D)}
+
+/* ============ 08 · FAQ ============ */
+.faq{max-width:800px}
+details{
+  border-bottom:1px solid var(--sand-line);
+}
+details summary{
+  list-style:none;cursor:pointer;padding:21px 40px 21px 0;position:relative;
+  font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.3;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{
+  content:"+";position:absolute;right:6px;top:19px;
+  font-family:var(--f-ui);font-weight:600;font-size:24px;color:var(--clay);
+  transition:transform .2s ease;
+}
+details[open] summary::after{transform:rotate(45deg)}
+details .ans{padding:0 40px 22px 0;font-size:15.5px;color:var(--ink-soft)}
+details .ans p+p{margin-top:10px}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);color:#B5AEA3;padding-block:52px 34px}
+footer .top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:34px}
+@media(max-width:900px){footer .top{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .top{grid-template-columns:1fr}}
+footer h4{
+  font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:#fff;margin-bottom:14px;
+}
+footer p{font-size:14px;margin-bottom:7px;line-height:1.55}
+footer a:hover{color:var(--clay)}
+footer .brand .mark{color:#fff;font-size:30px}
+footer .tagline{
+  font-family:var(--f-display);font-size:19px;color:#fff;margin:14px 0 6px;
+}
+footer .legal{
+  border-top:1px solid rgba(255,255,255,.10);margin-top:34px;padding-top:22px;
+  font-size:12.5px;color:#7E776D;line-height:1.6;
+}
+
+/* ---------- floating WhatsApp (the thing the reference page lacked) ---------- */
+.wa{
+  position:fixed;right:20px;bottom:20px;z-index:200;
+  width:56px;height:56px;border-radius:50%;
+  background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+  transition:transform .18s ease;
+}
+.wa:hover{transform:scale(1.07)}
+@media(max-width:560px){.wa{right:14px;bottom:14px;width:52px;height:52px}}
+
+/* ---------- build notes panel (DELETE before publishing) ---------- */
+.buildnotes{background:#211E1A;color:#CFC7BA;padding-block:44px}
+.buildnotes h2{color:#fff;font-size:27px;margin-bottom:8px}
+.buildnotes .warn{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:#E9A583;margin-bottom:16px;
+}
+.buildnotes ul{list-style:none;margin-top:16px}
+.buildnotes li{padding-left:22px;position:relative;margin-bottom:9px;font-size:14.5px;line-height:1.6}
+.buildnotes li::before{content:"→";position:absolute;left:0;color:#E9A583}
+.buildnotes .cols{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:10px}
+@media(max-width:760px){.buildnotes .cols{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== 01 · NAV ==================== -->
+<header class="nav" data-analytics-section="nav">
+  <div class="wrap inner">
+    <a href="#top" class="brand">
+      <span class="mark">Koncept<i>.</i></span>
+      <span class="tag">Working name</span>
+    </a>
+    <nav class="links">
+      <a href="#supply">What we supply</a>
+      <a href="#how">How it works</a>
+      <a href="#who">Who we are</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button class="on" type="button">EN</button>
+      <button type="button">MIZO</button>
+    </div>
+    <a href="#access" class="btn">Get early access</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobmenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="menu" id="mobmenu">
+    <a href="#supply">What we supply</a>
+    <a href="#how">How it works</a>
+    <a href="#who">Who we are</a>
+    <a href="#faq">FAQ</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button class="on" type="button">EN</button>
+      <button type="button">MIZO</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== 02 · HERO ==================== -->
+<section class="hero" id="top" data-analytics-section="hero">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wrap inner">
+    <h1>One list. Every room. <em>One quote.</em></h1>
+    <span class="badge">Interior &amp; construction materials — sourced direct</span>
+    <p class="sub">Stop chasing five shops for five quotes. Build your material list room by room, send it once, and get a single priced quote back for everything we can source.</p>
+
+    <div class="chips">
+      <div class="chip">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="#E9A583" stroke-width="2.2" stroke-linecap="round"/></svg>
+        Room-by-room lists
+      </div>
+      <div class="chip">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#E9A583" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        One priced quote
+      </div>
+      <div class="chip">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z" stroke="#E9A583" stroke-width="2.1" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="#E9A583" stroke-width="2.1"/></svg>
+        Delivered to your site
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a href="#access" class="btn">Get early access</a>
+      <span class="cta-note">Launching soon · we'll WhatsApp you when it opens</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 03 · STATS ==================== -->
+<section class="stats" data-analytics-section="stats">
+  <div class="wrap">
+    <div class="row">
+      <div class="stat">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="#fff" stroke-width="2"/><path d="M3 9h18M9 9v11" stroke="#fff" stroke-width="2"/></svg></div>
+        <div><div class="v">Room by room</div><div class="l">Your list stays organised the way you build</div></div>
+      </div>
+      <div class="stat">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 4h10a2 2 0 012 2v14l-7-3.4L5 20V6a2 2 0 012-2z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div><div class="v">One quote</div><div class="l">Every material you need, priced together</div></div>
+      </div>
+      <div class="stat">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 13l2-6a2 2 0 012-1.4h10A2 2 0 0119 7l2 6v5a1 1 0 01-1 1h-1.2M3 13v5a1 1 0 001 1h1.2M3 13h18" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="19" r="1.8" stroke="#fff" stroke-width="2"/><circle cx="16.5" cy="19" r="1.8" stroke="#fff" stroke-width="2"/></svg></div>
+        <div><div class="v">Across the Northeast</div><div class="l">Run out of Guwahati, delivering region-wide</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 04 · CATEGORIES ==================== -->
+<section class="blk" id="supply" data-analytics-section="categories">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">What we supply</div>
+      <h2>Everything that goes into the room.</h2>
+      <p class="lead">The materials an interior project actually runs on — not a showroom catalogue. If it's on your list, we'll price what we can source and tell you straight about what we can't.</p>
+    </div>
+
+    <div class="cats">
+      <article class="cat">
+        <div class="pic"><span>Photo — plywood / boards</span></div>
+        <div class="body"><h3>Plywood &amp; boards</h3><p>HDHMR, MDF, marine ply, blockboard, particle board.</p></div>
+      </article>
+      <article class="cat">
+        <div class="pic"><span>Photo — laminates</span></div>
+        <div class="body"><h3>Laminates &amp; finishes</h3><p>Decorative laminates, veneers, acrylic sheets, edge banding.</p></div>
+      </article>
+      <article class="cat">
+        <div class="pic"><span>Photo — hardware</span></div>
+        <div class="body"><h3>Hardware &amp; fittings</h3><p>Hinges, drawer slides, handles, locks, kitchen accessories.</p></div>
+      </article>
+      <article class="cat">
+        <div class="pic"><span>Photo — bathroom</span></div>
+        <div class="body"><h3>Sanitaryware &amp; CP</h3><p>Taps, showers, WCs, basins, health faucets, waste fittings.</p></div>
+      </article>
+      <article class="cat">
+        <div class="pic"><span>Photo — flooring</span></div>
+        <div class="body"><h3>Tiles &amp; flooring</h3><p>Vitrified and ceramic tiles, laminate flooring, vinyl, skirting.</p></div>
+      </article>
+      <article class="cat">
+        <div class="pic"><span>Photo — glass</span></div>
+        <div class="body"><h3>Glass &amp; enclosures</h3><p>Toughened glass, mirrors, shower enclosures, uPVC and aluminium.</p></div>
+      </article>
+    </div>
+
+    <p class="note-line"><b>»</b> Adhesives, sundries and site consumables too — ask for anything not listed.</p>
+  </div>
+</section>
+
+<!-- ==================== 05 · HOW IT WORKS ==================== -->
+<section class="blk alt" id="how" data-analytics-section="how_it_works">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">How it works</div>
+      <h2>Your project. Your rooms. One request.</h2>
+      <p class="lead">No walking the market. No twelve WhatsApp threads with twelve shops. No spreadsheet you rebuild every time a price changes.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <span class="tag">Step 01</span>
+        <h3>Set up your project</h3>
+        <p>Name it, choose the type — own home, residential building or commercial space — and add your rooms.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <span class="tag">Step 02</span>
+        <h3>Build your list</h3>
+        <p>Browse by category or brand and add what you need, room by room, with quantities. Edit it as the project changes.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <span class="tag">Step 03</span>
+        <h3>Get one quote</h3>
+        <p>Submit the list once. We price everything we can source, keep it split by room, and send it back — ready to order.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 06 · EARLY ACCESS ==================== -->
+<section class="blk access" id="access" data-analytics-section="access">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="eyebrow">Early access</div>
+        <h2>First list, first quote.</h2>
+        <p class="lead">We're opening to a small group before public launch. Tell us where you're building and what you're building, and we'll message you on WhatsApp the day it's live.</p>
+        <ul class="perks">
+          <li><span class="tick">✓</span> Early access before we open publicly</li>
+          <li><span class="tick">✓</span> Launch pricing on your first quote</li>
+          <li><span class="tick">✓</span> A say in which categories we stock first</li>
+        </ul>
+      </div>
+
+      <div class="formcard" id="formcard">
+        <h3>Join the early list</h3>
+        <p class="fsub">Five fields. Takes under a minute.</p>
+
+        <!-- Wire this to your endpoint / Google Sheet / WhatsApp API.
+             Right now it only shows the success state client-side. -->
+        <form id="signup" novalidate>
+          <div class="field">
+            <label for="k-name">Full name</label>
+            <input id="k-name" name="name" type="text" placeholder="Your name" required>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="k-type">Project type</label>
+              <select id="k-type" name="project_type" required>
+                <option value="" disabled selected>Choose</option>
+                <option>Own home</option>
+                <option>Residential building</option>
+                <option>Commercial space</option>
+                <option>I'm a designer / contractor</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="k-phone">WhatsApp number</label>
+              <input id="k-phone" name="phone" type="tel" placeholder="10-digit number" required>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="k-place">Town / locality</label>
+              <input id="k-place" name="locality" type="text" placeholder="e.g. Beltola, Guwahati" required>
+            </div>
+            <div class="field">
+              <label for="k-when">Starting</label>
+              <select id="k-when" name="timeline">
+                <option value="" disabled selected>Choose</option>
+                <option>Already started</option>
+                <option>Within 1 month</option>
+                <option>1–3 months</option>
+                <option>3–6 months</option>
+                <option>Just planning</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn full">Get early access</button>
+          <p class="formnote">No spam. One message when we open in your area.</p>
+        </form>
+
+        <div class="ok" role="status">
+          <div class="big">✓</div>
+          <h3>You're on the list.</h3>
+          <p>We'll WhatsApp you the day Koncept opens in your area — one message, nothing else.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 07 · WHO WE ARE ==================== -->
+<section class="blk" id="who" data-analytics-section="who">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Who we are</div>
+      <h2>Built by people who've done the buying.</h2>
+      <p class="lead">Not a marketplace assembled by people who've never been on a site. Koncept comes out of years of specifying, sourcing and chasing materials for real interior projects — and the plain frustration of watching that stay this hard for everyone else.</p>
+    </div>
+
+    <div class="who">
+      <div class="org">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/></svg></div>
+        <h3>Years on site</h3>
+        <p>We've specified, sourced and chased delivery for enough projects to know exactly where the process breaks — at the fifth shop, the third revised quote, and the item that turns out to be unavailable after you've already committed.</p>
+      </div>
+
+      <div class="org">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 13l2-6a2 2 0 012-1.4h10A2 2 0 0119 7l2 6v5a1 1 0 01-1 1h-1.2M3 13v5a1 1 0 001 1h1.2M3 13h18" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><circle cx="7.5" cy="19" r="1.8" stroke="#fff" stroke-width="1.9"/><circle cx="16.5" cy="19" r="1.8" stroke="#fff" stroke-width="1.9"/></svg></div>
+        <h3>A supply chain that exists</h3>
+        <p>We aren't starting from zero on procurement. Koncept is built on established material supply relationships, run out of Guwahati and reaching across the Northeast — which is why the range goes well past what a single showroom can hold.</p>
+      </div>
+
+      <div class="org">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="#fff" stroke-width="1.9"/><path d="M3 9h18M9 9v11" stroke="#fff" stroke-width="1.9"/></svg></div>
+        <h3>Made for how projects run</h3>
+        <p>Rooms, not shopping carts. Quotes, not fixed shelf prices. Lists you can revise as the site changes and the scope moves. Built the way building actually goes, rather than the way e-commerce usually assumes it does.</p>
+      </div>
+    </div>
+
+    <div class="disclosure">
+      <strong>Straight about where we are:</strong> Koncept is a working name for a platform being built out of Guwahati, serving the Northeast. The business registration is in progress and the platform hasn't launched yet. Everything on this page describes what we're building — nothing here is a live service.
+    </div>
+
+    <!-- SWAP THESE for real completed-project photos. This is the single
+         biggest advantage over the pre-launch pages you're competing with. -->
+    <div class="workstrip">
+      <div>Project photo 1</div>
+      <div>Project photo 2</div>
+      <div>Project photo 3</div>
+      <div>Project photo 4</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 08 · FAQ ==================== -->
+<section class="blk alt" id="faq" data-analytics-section="faq">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Good to know</div>
+      <h2>Questions before you sign up.</h2>
+    </div>
+
+    <div class="faq">
+      <details open>
+        <summary>What is Koncept?</summary>
+        <div class="ans"><p>A platform for sourcing interior and construction materials. You create a project, add your rooms, build a list of what you need, and submit it once. We price everything we can source and send back a single quote, kept split by room so it matches how you're actually working.</p>
+        <p>Koncept is a working name — the brand may change before launch.</p></div>
+      </details>
+      <details>
+        <summary>Who is it for?</summary>
+        <div class="ans"><p>Anyone building or renovating a space and buying the materials themselves — homeowners first and foremost. Architects, interior designers and contractors are welcome too, and we're building project tools specifically for them.</p></div>
+      </details>
+      <details>
+        <summary>Do I need to be a designer or contractor to use it?</summary>
+        <div class="ans"><p>No. If you're doing up your own home, this is built for you. You don't need a trade licence, a GSTIN or a business account — just a phone number.</p></div>
+      </details>
+      <details>
+        <summary>Where do you deliver?</summary>
+        <div class="ans"><p>We're building out from Guwahati across the Northeast, opening area by area as our logistics allow. Tell us your town when you sign up — the places people ask for most are the places we open first.</p></div>
+      </details>
+      <details>
+        <summary>How is pricing decided?</summary>
+        <div class="ans"><p>You get a quote, not a fixed shelf price — because material rates move and quantity changes what you pay. Every quote is itemised, so you can see the rate for each item rather than one lump sum.</p></div>
+      </details>
+      <details>
+        <summary>How do I get early access?</summary>
+        <div class="ans"><p>Fill in the form above with your WhatsApp number and your locality. We'll send you one message the day we open in your area — nothing before that, nothing after.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer data-analytics-section="footer">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand"><span class="mark">Koncept<i style="color:var(--clay);font-style:normal">.</i></span></div>
+        <p class="tagline">One list. One quote.</p>
+        <p>Interior &amp; construction materials, sourced direct.</p>
+        <a href="#access" class="btn" style="margin-top:16px">Get early access</a>
+      </div>
+      <div>
+        <h4>Opening in</h4>
+        <p>Guwahati</p>
+        <p>Across Assam — soon</p>
+        <p>The wider Northeast</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p><a href="#who">Who we are</a></p>
+        <p><a href="#faq">FAQ</a></p>
+        <p><a href="#">Privacy policy</a></p>
+        <p><a href="#">Terms of use</a></p>
+      </div>
+      <div>
+        <h4>Find us at</h4>
+        <p>Guwahati, Assam<br><span style="color:#7E776D">[full registered address]</span></p>
+        <p><a href="mailto:hello@example.com">hello@[domain]</a></p>
+        <p><a href="https://wa.me/91XXXXXXXXXX">WhatsApp us</a></p>
+      </div>
+    </div>
+    <div class="legal">
+      Koncept is a working name for a platform being built and operated out of Guwahati, Assam, serving the Northeast. Business registration in progress —
+      <span style="color:#E9A583">[entity name · GSTIN · registered address to be added before publishing]</span>.
+      <br>© 2026 · All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/91XXXXXXXXXX" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23z"/></svg>
+</a>
+
+<!-- ============================================================
+     BUILD NOTES — delete this whole <section> before publishing
+     ============================================================ -->
+<section class="buildnotes" id="notes">
+  <div class="wrap">
+    <div class="warn">Internal — delete this section before publishing</div>
+    <h2>Before this goes live</h2>
+    <p style="max-width:70ch;font-size:15px">Everything below is either a placeholder or a decision that needs you. Nothing on this page invents a fact about the business — where a real number or detail was needed and I didn't have it, it's marked rather than guessed.</p>
+    <div class="cols">
+      <div>
+        <h4 style="font-family:var(--f-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E9A583;margin:24px 0 6px">Must fill in</h4>
+        <ul>
+          <li><strong>Photos.</strong> Hero background, 6 category images, 4 project shots in "Who we are". All are marked gradient placeholders right now. Real project photos in that strip are your strongest asset — the competitors have none.</li>
+          <li><strong>WhatsApp number</strong> — two places: the floating button and the footer (<code>wa.me/91XXXXXXXXXX</code>).</li>
+          <li><strong>Email + domain</strong> in the footer.</li>
+          <li><strong>Registered address</strong> (Guwahati) and, once registration completes, <strong>entity name + GSTIN</strong>. In India this single footer line converts sceptics — don't skip it.</li>
+          <li><strong>Form endpoint.</strong> The form currently only shows a success state. Point it at a Google Sheet, Formspree, or your own API.</li>
+          <li><strong>Privacy policy &amp; terms pages.</strong> Linked but empty. Fixxly had these live before launch, and it's worth matching.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-family:var(--f-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E9A583;margin:24px 0 6px">Decisions to make</h4>
+        <ul>
+          <li><strong>The stats bar has no numbers.</strong> I used structural truths ("Room by room", "One quote") instead of inventing SKU counts or project totals. Swap in real figures when you have them — real numbers beat rounded ones.</li>
+          <li><strong>Entity framing.</strong> The page presents Koncept as a single Guwahati-based business serving the Northeast. No partner structure is named or implied anywhere — check the footer, the disclosure and the "Who we are" cards stay that way as the page evolves.</li>
+          <li><strong>Mizo language toggle</strong> is visual only. Worth building properly — it's a strong local signal and no competitor has it. With the Guwahati / Northeast-wide frame, Assamese is the obvious third language to add once the switcher is real.</li>
+          <li><strong>Homeowner-first framing.</strong> Trade partners get one line in the FAQ. If designers turn out to be the better first market, the hero and form both need rewriting.</li>
+          <li><strong>"Koncept" is stated as a working name</strong> on the page, twice. Honest, and it buys you room to rename — but it does soften the brand. Your call whether to keep that admission.</li>
+          <li><strong>Add a testimonial</strong> once you have one. Even a single line from a past client would outperform anything else you could add to this page.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  // Mobile menu.
+  var nav = document.querySelector('.nav');
+  var burger = document.querySelector('.burger');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('.menu a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // Language toggle — visual only for now.
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.lang button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+    });
+  });
+
+  // Signup form — replace this handler with a real POST to your endpoint.
+  var form = document.getElementById('signup');
+  var card = document.getElementById('formcard');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var required = form.querySelectorAll('[required]');
+    var ok = true;
+    required.forEach(function(f){
+      if(!f.value.trim()){ f.style.borderColor = '#C0562F'; ok = false; }
+      else { f.style.borderColor = ''; }
+    });
+    if(!ok) return;
+    // TODO: POST the form data here before showing the success state.
+    card.classList.add('done');
+    card.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
