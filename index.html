@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koncept — One list. Every room. One quote.</title>
-<meta name="description" content="Build your material list room by room and get a single quote for everything we can source. Interior and construction materials for homes in the Northeast.">
+<meta name="description" content="For homeowners building or renovating. Build your material list room by room and get one priced quote for everything we can source — no trade account needed. Interior and construction materials across the Northeast.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -113,6 +113,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.06;letter-sp
   padding:9px 13px;border-radius:9px;transition:.15s;
 }
 .nav .links a:hover{background:var(--sand);color:var(--ink)}
+/* Language switcher — markup removed for now, styles kept so it can be
+   dropped back into the nav and the mobile menu without rebuilding it. */
 .lang{
   display:flex;gap:2px;background:var(--sand);border-radius:9px;padding:3px;
 }
@@ -173,6 +175,19 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.06;letter-sp
     repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 62px);
 }
 .hero .inner{position:relative;padding-block:calc(var(--pad) + 18px) var(--pad)}
+.hero .kicker{
+  display:flex;align-items:center;gap:13px;margin-bottom:20px;
+  font-family:var(--f-ui);font-weight:800;font-size:15px;
+  letter-spacing:.15em;text-transform:uppercase;color:#E9A583;
+}
+.hero .kicker::before{
+  content:"";width:38px;height:3px;border-radius:2px;
+  background:var(--clay);flex-shrink:0;
+}
+@media(max-width:560px){
+  .hero .kicker{font-size:12.5px;letter-spacing:.13em;gap:10px}
+  .hero .kicker::before{width:26px;height:2.5px}
+}
 .hero h1{
   font-size:clamp(42px,7.4vw,78px);
   max-width:14ch;letter-spacing:-.028em;
@@ -213,6 +228,23 @@ section.blk{padding-block:var(--pad)}
 section.alt{background:var(--sand)}
 .head{max-width:66ch;margin-bottom:44px}
 .head h2{font-size:clamp(31px,4.6vw,46px);margin-bottom:14px}
+
+/* ============ 3b · WHO IT'S FOR ============ */
+.foryou{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+@media(max-width:980px){.foryou{grid-template-columns:repeat(2,1fr);gap:28px}}
+@media(max-width:560px){.foryou{grid-template-columns:1fr}}
+.fy .ic{
+  width:42px;height:42px;border-radius:12px;margin-bottom:15px;
+  background:var(--cream);border:1px solid var(--sand-line);
+  display:flex;align-items:center;justify-content:center;
+}
+.fy h3{font-size:18.5px;margin-bottom:8px}
+.fy p{font-size:14.5px;color:var(--ink-soft)}
+.notfor{
+  margin-top:40px;padding:22px 26px;border-radius:16px;
+  background:var(--ink);color:#E7E0D6;font-size:15.5px;line-height:1.6;
+}
+.notfor strong{color:#fff}
 
 /* ============ 04 · CATEGORIES ============ */
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -452,10 +484,6 @@ footer .legal{
       <a href="#who">Who we are</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button class="on" type="button">EN</button>
-      <button type="button">MIZO</button>
-    </div>
     <a href="#access" class="btn">Get early access</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobmenu"><span></span><span></span><span></span></button>
   </div>
@@ -464,10 +492,6 @@ footer .legal{
     <a href="#how">How it works</a>
     <a href="#who">Who we are</a>
     <a href="#faq">FAQ</a>
-    <div class="lang" role="group" aria-label="Language">
-      <button class="on" type="button">EN</button>
-      <button type="button">MIZO</button>
-    </div>
   </div>
 </header>
 
@@ -475,9 +499,10 @@ footer .legal{
 <section class="hero" id="top" data-analytics-section="hero">
   <div class="bg" aria-hidden="true"></div>
   <div class="wrap inner">
+    <div class="kicker">For homeowners</div>
     <h1>One list. Every room. <em>One quote.</em></h1>
-    <span class="badge">Interior &amp; construction materials — sourced direct</span>
-    <p class="sub">Stop chasing five shops for five quotes. Build your material list room by room, send it once, and get a single priced quote back for everything we can source.</p>
+    <span class="badge">Interior &amp; construction materials, sourced direct</span>
+    <p class="sub">Building or renovating your own place? Stop walking the market for five quotes from five shops. Build your material list room by room, send it once, and get one priced quote back for everything we can source. No trade account needed.</p>
 
     <div class="chips">
       <div class="chip">
@@ -521,8 +546,44 @@ footer .legal{
   </div>
 </section>
 
+<!-- ==================== 3b · WHO IT'S FOR ==================== -->
+<section class="blk" id="foryou" data-analytics-section="who_its_for">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Who it's for</div>
+      <h2>Made for people doing this once.</h2>
+      <p class="lead">Most of the people we're building this for aren't in the building trade. They're doing up their own home — once, carefully, with their own money — and they've never had to buy plywood by the sheet before. Everything here is designed around that, not around a contractor placing his fiftieth order.</p>
+    </div>
+
+    <div class="foryou">
+      <div class="fy">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h11l3 3v13a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="#C0562F" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 17l3-3 2 2 3-4" stroke="#C0562F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>No trade account</h3>
+        <p>You don't need a business, a shop reference or a GSTIN to use this. A phone number is enough to start, and adding a GSTIN stays optional.</p>
+      </div>
+      <div class="fy">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 01-8 8H4l1.6-3.2A8 8 0 1121 12z" stroke="#C0562F" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 9.5a2.2 2.2 0 113 2v1.2" stroke="#C0562F" stroke-width="1.9" stroke-linecap="round"/><circle cx="13" cy="16" r=".9" fill="#C0562F"/></svg></div>
+        <h3>Ask in plain language</h3>
+        <p>Not sure whether you need HDHMR or MDF, or how many sheets a kitchen takes? Tell us what you're trying to do — getting you to the right material and the right quantity is part of the job.</p>
+      </div>
+      <div class="fy">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h11M4 20h7" stroke="#C0562F" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+        <h3>Priced line by line</h3>
+        <p>Every item on your quote carries its own rate, so you can see what each thing actually costs instead of being handed one lump sum to take on trust.</p>
+      </div>
+      <div class="fy">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.4" stroke="#C0562F" stroke-width="1.9"/><path d="M3 9h18M9 9v11" stroke="#C0562F" stroke-width="1.9"/></svg></div>
+        <h3>Organised by room</h3>
+        <p>Your list is split the way you actually think about your home — kitchen, bedroom, bathroom — rather than tipped into one undifferentiated cart.</p>
+      </div>
+    </div>
+
+    <p class="notfor"><strong>To be clear about who this isn't for:</strong> if you want a single item delivered this afternoon, a general marketplace will serve you better. Koncept is for the stage where you're pricing a whole room, or a whole house, and you want it all on one sheet you can actually compare.</p>
+  </div>
+</section>
+
 <!-- ==================== 04 · CATEGORIES ==================== -->
-<section class="blk" id="supply" data-analytics-section="categories">
+<section class="blk alt" id="supply" data-analytics-section="categories">
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">What we supply</div>
@@ -562,7 +623,7 @@ footer .legal{
 </section>
 
 <!-- ==================== 05 · HOW IT WORKS ==================== -->
-<section class="blk alt" id="how" data-analytics-section="how_it_works">
+<section class="blk" id="how" data-analytics-section="how_it_works">
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">How it works</div>
@@ -600,7 +661,7 @@ footer .legal{
       <div>
         <div class="eyebrow">Early access</div>
         <h2>First list, first quote.</h2>
-        <p class="lead">We're opening to a small group before public launch. Tell us where you're building and what you're building, and we'll message you on WhatsApp the day it's live.</p>
+        <p class="lead">We're opening to a small group of homeowners before public launch. Tell us where you're building and what you're building, and we'll message you on WhatsApp the day it's live.</p>
         <ul class="perks">
           <li><span class="tick">✓</span> Early access before we open publicly</li>
           <li><span class="tick">✓</span> Launch pricing on your first quote</li>
@@ -667,7 +728,7 @@ footer .legal{
 </section>
 
 <!-- ==================== 07 · WHO WE ARE ==================== -->
-<section class="blk" id="who" data-analytics-section="who">
+<section class="blk alt" id="who" data-analytics-section="who">
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Who we are</div>
@@ -711,7 +772,7 @@ footer .legal{
 </section>
 
 <!-- ==================== 08 · FAQ ==================== -->
-<section class="blk alt" id="faq" data-analytics-section="faq">
+<section class="blk" id="faq" data-analytics-section="faq">
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Good to know</div>
@@ -726,7 +787,8 @@ footer .legal{
       </details>
       <details>
         <summary>Who is it for?</summary>
-        <div class="ans"><p>Anyone building or renovating a space and buying the materials themselves — homeowners first and foremost. Architects, interior designers and contractors are welcome too, and we're building project tools specifically for them.</p></div>
+        <div class="ans"><p>Homeowners, first and last. If you're building or renovating somewhere you'll actually live — or a small space you own and are fitting out yourself — this is built for you. Every screen assumes you're doing this for the first time, not for the fiftieth.</p>
+        <p>You won't be treated as a smaller customer for not being in the trade. Architects, designers and contractors are welcome to use it too, and we're building project tools for them — but they aren't who this was designed around.</p></div>
       </details>
       <details>
         <summary>Do I need to be a designer or contractor to use it?</summary>
@@ -815,8 +877,9 @@ footer .legal{
         <ul>
           <li><strong>The stats bar has no numbers.</strong> I used structural truths ("Room by room", "One quote") instead of inventing SKU counts or project totals. Swap in real figures when you have them — real numbers beat rounded ones.</li>
           <li><strong>Entity framing.</strong> The page presents Koncept as a single Guwahati-based business serving the Northeast. No partner structure is named or implied anywhere — check the footer, the disclosure and the "Who we are" cards stay that way as the page evolves.</li>
-          <li><strong>Mizo language toggle</strong> is visual only. Worth building properly — it's a strong local signal and no competitor has it. With the Guwahati / Northeast-wide frame, Assamese is the obvious third language to add once the switcher is real.</li>
-          <li><strong>Homeowner-first framing.</strong> Trade partners get one line in the FAQ. If designers turn out to be the better first market, the hero and form both need rewriting.</li>
+          <li><strong>Language switcher is out of the header for now.</strong> Still worth building properly later — it's a strong local signal and no competitor has one. The CSS is left in place so it can drop back into the nav and the mobile menu without rebuilding. With the Guwahati / Northeast-wide frame, Assamese sits alongside Mizo as an obvious language to carry.</li>
+          <li><strong>Homeowner targeting is now explicit</strong> — the hero, the "Who it's for" section, the FAQ and the access copy all say it directly. If designers or contractors turn out to be the better first market, that whole section plus the hero and form need rewriting, not just a tweak.</li>
+          <li><strong>Check two claims against your actual policy</strong> before publishing: that a GSTIN stays optional, and that quotes are itemised line by line. Both are stated as promises on the page and both come from the brief — confirm they survive into the real product.</li>
           <li><strong>"Koncept" is stated as a working name</strong> on the page, twice. Honest, and it buys you room to rename — but it does soften the brand. Your call whether to keep that admission.</li>
           <li><strong>Add a testimonial</strong> once you have one. Even a single line from a past client would outperform anything else you could add to this page.</li>
         </ul>
@@ -838,14 +901,6 @@ footer .legal{
     a.addEventListener('click', function(){
       nav.classList.remove('open');
       burger.setAttribute('aria-expanded','false');
-    });
-  });
-
-  // Language toggle — visual only for now.
-  document.querySelectorAll('.lang button').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('.lang button').forEach(function(x){x.classList.remove('on')});
-      b.classList.add('on');
     });
   });
 
